@@ -1,6 +1,6 @@
 <?php
 class ControllerExtensionModuleSnowfall extends Controller {
-	const VERSION = '1.8.4';
+	const VERSION = '1.8.5';
 
 	private $error = array();
 
@@ -19,7 +19,7 @@ class ControllerExtensionModuleSnowfall extends Controller {
 		'module_snowfall_garland_keyboard' => 0,
 		'module_snowfall_cursor_piles' => 1,
 		'module_snowfall_cursor_touch' => 1,
-		'module_snowfall_tree_glow' => 0,
+		'module_snowfall_tree_glow' => 1,
 		'module_snowfall_target_cards' => 1,
 		'module_snowfall_target_header' => 0,
 		'module_snowfall_target_footer' => 1
@@ -30,7 +30,7 @@ class ControllerExtensionModuleSnowfall extends Controller {
 		'module_snowfall_page_exclude' => "cart\ncheckout\ncompare",
 		'module_snowfall_flake_count' => 140,
 		'module_snowfall_shape' => 'flake',
-		'module_snowfall_color' => '#FFFFFF',
+		'module_snowfall_color' => '#8FBEE4',
 		'module_snowfall_color_1' => '',
 		'module_snowfall_color_2' => '',
 		'module_snowfall_color_3' => '',
@@ -47,11 +47,11 @@ class ControllerExtensionModuleSnowfall extends Controller {
 		'module_snowfall_size_6' => 20,
 		'module_snowfall_speed' => 70,
 		'module_snowfall_wind' => 7,
-		'module_snowfall_opacity' => 88,
+		'module_snowfall_opacity' => 92,
 		'module_snowfall_pile_depth' => 26,
 		'module_snowfall_targets' => '',
 		'module_snowfall_cursor_shape' => 'flake',
-		'module_snowfall_cursor_color' => '',
+		'module_snowfall_cursor_color' => '#4F8FC9',
 		'module_snowfall_cursor_size' => 0,
 		'module_snowfall_cursor_gap' => 40,
 		'module_snowfall_cursor_life' => 1.8,
@@ -60,7 +60,7 @@ class ControllerExtensionModuleSnowfall extends Controller {
 		'module_snowfall_garland_volume' => 60,
 		'module_snowfall_tree_position' => 'right',
 		'module_snowfall_tree_scale' => 1,
-		'module_snowfall_tree_offset_bottom' => 24,
+		'module_snowfall_tree_offset_bottom' => 90,
 		'module_snowfall_tree_offset_edge' => 24,
 		'module_snowfall_tree_color' => '#379157',
 		'module_snowfall_tree_crown' => '#D8E540',

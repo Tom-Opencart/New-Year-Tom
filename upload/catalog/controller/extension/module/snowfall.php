@@ -1,6 +1,6 @@
 <?php
 class ControllerExtensionModuleSnowfall extends Controller {
-	const VERSION = '1.8.4';
+	const VERSION = '1.8.5';
 
 	public function output(&$route = null, &$data = array(), &$output = null) {
 		if ($route === null || !$this->active()) {
@@ -128,7 +128,7 @@ class ControllerExtensionModuleSnowfall extends Controller {
 		$opacity = (float)$this->config->get('module_snowfall_opacity');
 
 		if ($opacity < 20 || $opacity > 100) {
-			$opacity = 88;
+			$opacity = 92;
 		}
 
 		$wind = (float)$this->config->get('module_snowfall_wind');
@@ -294,7 +294,7 @@ class ControllerExtensionModuleSnowfall extends Controller {
 	private function offset($key) {
 		$value = $this->config->get($key);
 
-		return $value === null ? 24 : max(0, min(400, (int)$value));
+		return $value === null ? 90 : max(0, min(400, (int)$value));
 	}
 
 	private function scale() {
