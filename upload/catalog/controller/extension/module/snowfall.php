@@ -1,6 +1,6 @@
 <?php
 class ControllerExtensionModuleSnowfall extends Controller {
-	const VERSION = '1.8.0';
+	const VERSION = '1.8.1';
 
 	public function output(&$route = null, &$data = array(), &$output = null) {
 		if ($route === null || !$this->active()) {
