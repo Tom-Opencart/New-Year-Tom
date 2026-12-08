@@ -1,0 +1,885 @@
+{{ header }}{{ column_left }}
+<div id="content"{% if vita_css %} class="vita-admin-page"{% endif %}>
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right">
+        <button type="submit" form="form-module" data-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa fa-save"></i></button>
+        <a href="{{ cancel }}" data-toggle="tooltip" title="{{ button_cancel }}" class="btn btn-default"><i class="fa fa-reply"></i></a>
+      </div>
+      <h1>{{ heading_title }}</h1>
+      <ul class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+        <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title"><i class="fa fa-snowflake-o"></i> {{ text_edit }}</h3>
+      </div>
+      <div class="panel-body">
+        <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-module" class="form-horizontal">
+          <ul class="nav nav-tabs">
+            <li class="active"><a href="#tab-general" data-toggle="tab">{{ tab_general }}</a></li>
+            <li><a href="#tab-snow" data-toggle="tab">{{ tab_snow }}</a></li>
+            <li><a href="#tab-cursor" data-toggle="tab">{{ tab_cursor }}</a></li>
+            <li><a href="#tab-garland" data-toggle="tab">{{ tab_garland }}</a></li>
+            <li><a href="#tab-tree" data-toggle="tab">{{ tab_tree }}</a></li>
+          </ul>
+          <div class="tab-content snowfall-tabs">
+
+            <div class="tab-pane active" id="tab-general">
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_status }}</label>
+                <div class="col-sm-9">
+                  <div class="snowfall-switch-label">
+                    <span class="vita-switch snowfall-switch">
+                      <input type="checkbox" name="module_snowfall_status" value="1"{% if module_snowfall_status %} checked="checked"{% endif %} class="snowfall-switch__input" />
+                      <span class="vita-slider"></span>
+                    </span>
+                    <span class="snowfall-switch-text" data-on="{{ text_on }}" data-off="{{ text_off }}">{% if module_snowfall_status %}{{ text_on }}{% else %}{{ text_off }}{% endif %}</span>
+                  </div>
+                  <div class="help-block">{{ help_status }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_effects }}</label>
+                <div class="col-sm-9">
+                  <div class="snowfall-effects">
+                    <div class="snowfall-effects__item">
+                      <span class="snowfall-effects__name">{{ text_effect_snow }}</span>
+                      <div class="snowfall-switch-label">
+                        <span class="vita-switch snowfall-switch">
+                          <input type="checkbox" name="module_snowfall_snow_status" value="1"{% if module_snowfall_snow_status %} checked="checked"{% endif %} class="snowfall-switch__input" />
+                          <span class="vita-slider"></span>
+                        </span>
+                        <span class="snowfall-switch-text" data-on="{{ text_on }}" data-off="{{ text_off }}">{% if module_snowfall_snow_status %}{{ text_on }}{% else %}{{ text_off }}{% endif %}</span>
+                      </div>
+                    </div>
+                    <div class="snowfall-effects__item">
+                      <span class="snowfall-effects__name">{{ text_effect_cursor }}</span>
+                      <div class="snowfall-switch-label">
+                        <span class="vita-switch snowfall-switch">
+                          <input type="checkbox" name="module_snowfall_cursor_status" value="1"{% if module_snowfall_cursor_status %} checked="checked"{% endif %} class="snowfall-switch__input" />
+                          <span class="vita-slider"></span>
+                        </span>
+                        <span class="snowfall-switch-text" data-on="{{ text_on }}" data-off="{{ text_off }}">{% if module_snowfall_cursor_status %}{{ text_on }}{% else %}{{ text_off }}{% endif %}</span>
+                      </div>
+                    </div>
+                    <div class="snowfall-effects__item">
+                      <span class="snowfall-effects__name">{{ text_effect_garland }}</span>
+                      <div class="snowfall-switch-label">
+                        <span class="vita-switch snowfall-switch">
+                          <input type="checkbox" name="module_snowfall_garland_status" value="1"{% if module_snowfall_garland_status %} checked="checked"{% endif %} class="snowfall-switch__input" />
+                          <span class="vita-slider"></span>
+                        </span>
+                        <span class="snowfall-switch-text" data-on="{{ text_on }}" data-off="{{ text_off }}">{% if module_snowfall_garland_status %}{{ text_on }}{% else %}{{ text_off }}{% endif %}</span>
+                      </div>
+                    </div>
+                    <div class="snowfall-effects__item">
+                      <span class="snowfall-effects__name">{{ text_effect_tree }}</span>
+                      <div class="snowfall-switch-label">
+                        <span class="vita-switch snowfall-switch">
+                          <input type="checkbox" name="module_snowfall_tree_status" value="1"{% if module_snowfall_tree_status %} checked="checked"{% endif %} class="snowfall-switch__input" />
+                          <span class="vita-slider"></span>
+                        </span>
+                        <span class="snowfall-switch-text" data-on="{{ text_on }}" data-off="{{ text_off }}">{% if module_snowfall_tree_status %}{{ text_on }}{% else %}{{ text_off }}{% endif %}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="help-block">{{ help_effects }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_page_mode }}</label>
+                <div class="col-sm-9">
+                  <select name="module_snowfall_page_mode" class="form-control">
+                    <option value="all"{% if module_snowfall_page_mode == 'all' %} selected="selected"{% endif %}>{{ text_page_all }}</option>
+                    <option value="home"{% if module_snowfall_page_mode == 'home' %} selected="selected"{% endif %}>{{ text_page_home }}</option>
+                    <option value="except"{% if module_snowfall_page_mode == 'except' %} selected="selected"{% endif %}>{{ text_page_except }}</option>
+                  </select>
+                  {% if error_page_mode %}
+                  <div class="text-danger">{{ error_page_mode }}</div>
+                  {% endif %}
+                  <div class="help-block">{{ help_page_mode }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_page_exclude }}</label>
+                <div class="col-sm-9">
+                  <textarea name="module_snowfall_page_exclude" rows="4" class="form-control">{{ module_snowfall_page_exclude }}</textarea>
+                  {% if error_page_exclude %}
+                  <div class="text-danger">{{ error_page_exclude }}</div>
+                  {% endif %}
+                  <div class="help-block">{{ help_page_exclude }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_mobile }}</label>
+                <div class="col-sm-9">
+                  <div class="snowfall-effects">
+                    <div class="snowfall-effects__item">
+                      <span class="snowfall-effects__name">{{ entry_mobile_snow }}</span>
+                      <div class="snowfall-switch-label">
+                        <span class="vita-switch snowfall-switch">
+                          <input type="checkbox" name="module_snowfall_mobile_snow" value="1"{% if module_snowfall_mobile_snow %} checked="checked"{% endif %} class="snowfall-switch__input" />
+                          <span class="vita-slider"></span>
+                        </span>
+                        <span class="snowfall-switch-text" data-on="{{ text_on }}" data-off="{{ text_off }}">{% if module_snowfall_mobile_snow %}{{ text_on }}{% else %}{{ text_off }}{% endif %}</span>
+                      </div>
+                    </div>
+                    <div class="snowfall-effects__item">
+                      <span class="snowfall-effects__name">{{ entry_mobile_cursor }}</span>
+                      <div class="snowfall-switch-label">
+                        <span class="vita-switch snowfall-switch">
+                          <input type="checkbox" name="module_snowfall_mobile_cursor" value="1"{% if module_snowfall_mobile_cursor %} checked="checked"{% endif %} class="snowfall-switch__input" />
+                          <span class="vita-slider"></span>
+                        </span>
+                        <span class="snowfall-switch-text" data-on="{{ text_on }}" data-off="{{ text_off }}">{% if module_snowfall_mobile_cursor %}{{ text_on }}{% else %}{{ text_off }}{% endif %}</span>
+                      </div>
+                    </div>
+                    <div class="snowfall-effects__item">
+                      <span class="snowfall-effects__name">{{ entry_mobile_garland }}</span>
+                      <div class="snowfall-switch-label">
+                        <span class="vita-switch snowfall-switch">
+                          <input type="checkbox" name="module_snowfall_mobile_garland" value="1"{% if module_snowfall_mobile_garland %} checked="checked"{% endif %} class="snowfall-switch__input" />
+                          <span class="vita-slider"></span>
+                        </span>
+                        <span class="snowfall-switch-text" data-on="{{ text_on }}" data-off="{{ text_off }}">{% if module_snowfall_mobile_garland %}{{ text_on }}{% else %}{{ text_off }}{% endif %}</span>
+                      </div>
+                    </div>
+                    <div class="snowfall-effects__item">
+                      <span class="snowfall-effects__name">{{ entry_mobile_tree }}</span>
+                      <div class="snowfall-switch-label">
+                        <span class="vita-switch snowfall-switch">
+                          <input type="checkbox" name="module_snowfall_mobile_tree" value="1"{% if module_snowfall_mobile_tree %} checked="checked"{% endif %} class="snowfall-switch__input" />
+                          <span class="vita-slider"></span>
+                        </span>
+                        <span class="snowfall-switch-text" data-on="{{ text_on }}" data-off="{{ text_off }}">{% if module_snowfall_mobile_tree %}{{ text_on }}{% else %}{{ text_off }}{% endif %}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="help-block">{{ help_mobile }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_reduced_motion }}</label>
+                <div class="col-sm-9">
+                  <div class="snowfall-switch-label">
+                    <span class="vita-switch snowfall-switch">
+                      <input type="checkbox" name="module_snowfall_reduced_motion" value="1"{% if module_snowfall_reduced_motion %} checked="checked"{% endif %} class="snowfall-switch__input" />
+                      <span class="vita-slider"></span>
+                    </span>
+                    <span class="snowfall-switch-text" data-on="{{ text_on }}" data-off="{{ text_off }}">{% if module_snowfall_reduced_motion %}{{ text_on }}{% else %}{{ text_off }}{% endif %}</span>
+                  </div>
+                  <div class="help-block">{{ help_reduced_motion }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_store }}</label>
+                <div class="col-sm-9">
+                  <div class="well well-sm" style="height: 150px; overflow: auto;">
+                    {% for store in store_list %}
+                    <div class="checkbox">
+                      <label>
+                        <input type="checkbox" name="module_snowfall_store[]" value="{{ store.store_id }}"{% if store.store_id in module_snowfall_store %} checked="checked"{% endif %} />
+                        {{ store.name }}
+                      </label>
+                    </div>
+                    {% endfor %}
+                  </div>
+                  {% if error_store %}
+                  <div class="text-danger">{{ error_store }}</div>
+                  {% endif %}
+                  <div class="help-block">{{ help_store }}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane" id="tab-snow">
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_effect_status }}</label>
+                <div class="col-sm-9">
+                  <div class="snowfall-switch-label">
+                    <span class="vita-switch snowfall-switch">
+                      <input type="checkbox" name="module_snowfall_snow_status" value="1"{% if module_snowfall_snow_status %} checked="checked"{% endif %} class="snowfall-switch__input" />
+                      <span class="vita-slider"></span>
+                    </span>
+                    <span class="snowfall-switch-text" data-on="{{ text_on }}" data-off="{{ text_off }}">{% if module_snowfall_snow_status %}{{ text_on }}{% else %}{{ text_off }}{% endif %}</span>
+                  </div>
+                  <div class="help-block">{{ help_effect_status }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_preset }}</label>
+                <div class="col-sm-9">
+                  <div class="btn-group snowfall-presets">
+                    <button type="button" class="btn btn-default" data-preset="calm">{{ text_preset_calm }}</button>
+                    <button type="button" class="btn btn-default" data-preset="normal">{{ text_preset_normal }}</button>
+                    <button type="button" class="btn btn-default" data-preset="heavy">{{ text_preset_heavy }}</button>
+                  </div>
+                  <div class="help-block">{{ help_preset }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_flake_count }}</label>
+                <div class="col-sm-9">
+                  <input type="number" name="module_snowfall_flake_count" value="{{ module_snowfall_flake_count }}" min="1" max="500" step="1" class="form-control" data-preset-field="count" />
+                  {% if error_flake_count %}
+                  <div class="text-danger">{{ error_flake_count }}</div>
+                  {% endif %}
+                  <div class="help-block">{{ help_flake_count }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_shape }}</label>
+                <div class="col-sm-9">
+                  <select name="module_snowfall_shape" id="input-shape" class="form-control">
+                    <option value="flake"{% if module_snowfall_shape == 'flake' %} selected="selected"{% endif %}>{{ text_shape_flake }}</option>
+                    <option value="dot"{% if module_snowfall_shape == 'dot' %} selected="selected"{% endif %}>{{ text_shape_dot }}</option>
+                  </select>
+                  {% if error_shape %}
+                  <div class="text-danger">{{ error_shape }}</div>
+                  {% endif %}
+                  <div class="help-block">{{ help_shape }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_color }}</label>
+                <div class="col-sm-9">
+                  <div class="snowfall-color">
+                    <div class="snowfall-color__swatch" data-color-swatch style="background-color: {{ module_snowfall_color }};">
+                      <input type="color" value="{{ module_snowfall_color|default('#FFFFFF') }}" data-color-native />
+                    </div>
+                    <input type="text" name="module_snowfall_color" value="{{ module_snowfall_color }}" placeholder="#FFFFFF" data-color-hex class="form-control snowfall-color__hex" />
+                  </div>
+                  {% if error_color %}
+                  <div class="text-danger">{{ error_color }}</div>
+                  {% endif %}
+                  <div class="help-block">{{ help_color }}</div>
+                </div>
+              </div>
+              <div class="form-group snowfall-block" data-shape="flake">
+                <label class="col-sm-3 control-label">{{ entry_flake_size }}</label>
+                <div class="col-sm-9">
+                  <table class="table table-bordered">
+                    <thead>
+                      <tr>
+                        <th>{{ entry_flake }}</th>
+                        <th>{{ entry_flake_size }}</th>
+                        <th>{{ entry_flake_color }}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for flake in snowflake_sizes %}
+                      <tr>
+                        <td>{{ flake.name }}</td>
+                        <td><input type="number" name="module_snowfall_size_{{ flake.index }}" value="{{ flake.size }}" min="6" max="48" step="1" class="form-control" /></td>
+                        <td>
+                          <div class="snowfall-color snowfall-color--compact">
+                            <div class="snowfall-color__swatch" data-color-swatch style="background-color: {{ flake.color }};">
+                              <input type="color" value="{{ flake.color|default('#FFFFFF') }}" data-color-native />
+                            </div>
+                            <input type="text" name="module_snowfall_color_{{ flake.index }}" value="{{ flake.color }}" placeholder="#FFFFFF" data-color-hex class="form-control snowfall-color__hex" />
+                          </div>
+                        </td>
+                      </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                  {% if error_flake_size %}
+                  <div class="text-danger">{{ error_flake_size }}</div>
+                  {% endif %}
+                  {% if error_flake_color %}
+                  <div class="text-danger">{{ error_flake_color }}</div>
+                  {% endif %}
+                  <div class="help-block">{{ help_flake_size }} {{ help_flake_color }}</div>
+                </div>
+              </div>
+              <div class="form-group snowfall-block" data-shape="dot">
+                <label class="col-sm-3 control-label">{{ entry_min_size }}</label>
+                <div class="col-sm-9">
+                  <div class="row">
+                    <div class="col-sm-6">
+                      <input type="number" name="module_snowfall_min_size" value="{{ module_snowfall_min_size }}" min="1" max="48" step="0.1" class="form-control" />
+                      <div class="help-block">{{ help_min_size }}</div>
+                    </div>
+                    <div class="col-sm-6">
+                      <input type="number" name="module_snowfall_max_size" value="{{ module_snowfall_max_size }}" min="1" max="48" step="0.1" class="form-control" />
+                      <div class="help-block">{{ help_max_size }}</div>
+                    </div>
+                  </div>
+                  {% if error_min_size %}
+                  <div class="text-danger">{{ error_min_size }}</div>
+                  {% endif %}
+                  {% if error_max_size %}
+                  <div class="text-danger">{{ error_max_size }}</div>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_speed }}</label>
+                <div class="col-sm-9">
+                  <div class="input-group">
+                    <input type="number" name="module_snowfall_speed" value="{{ module_snowfall_speed }}" min="10" max="200" step="5" class="form-control" data-preset-field="speed" />
+                    <span class="input-group-addon">{{ text_px }}/{{ text_seconds }}</span>
+                  </div>
+                  {% if error_speed %}
+                  <div class="text-danger">{{ error_speed }}</div>
+                  {% endif %}
+                  <div class="help-block">{{ help_speed }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_wind }}</label>
+                <div class="col-sm-9">
+                  <div class="input-group">
+                    <input type="number" name="module_snowfall_wind" value="{{ module_snowfall_wind }}" min="-100" max="100" step="1" class="form-control" data-preset-field="wind" />
+                    <span class="input-group-addon">{{ text_px }}/{{ text_seconds }}</span>
+                  </div>
+                  {% if error_wind %}
+                  <div class="text-danger">{{ error_wind }}</div>
+                  {% endif %}
+                  <div class="help-block">{{ help_wind }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_opacity }}</label>
+                <div class="col-sm-9">
+                  <div class="input-group">
+                    <input type="number" name="module_snowfall_opacity" value="{{ module_snowfall_opacity }}" min="20" max="100" step="1" class="form-control" />
+                    <span class="input-group-addon">{{ text_percent }}</span>
+                  </div>
+                  {% if error_opacity %}
+                  <div class="text-danger">{{ error_opacity }}</div>
+                  {% endif %}
+                  <div class="help-block">{{ help_opacity }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_pile_depth }}</label>
+                <div class="col-sm-9">
+                  <div class="input-group">
+                    <input type="number" name="module_snowfall_pile_depth" value="{{ module_snowfall_pile_depth }}" min="0" max="100" step="1" class="form-control" data-preset-field="depth" />
+                    <span class="input-group-addon">{{ text_px }}</span>
+                  </div>
+                  {% if error_pile_depth %}
+                  <div class="text-danger">{{ error_pile_depth }}</div>
+                  {% endif %}
+                  <div class="help-block">{{ help_pile_depth }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_targets }}</label>
+                <div class="col-sm-9">
+                  <div class="snowfall-chips">
+                    <label class="snowfall-chip">
+                      <input type="hidden" name="module_snowfall_target_cards" value="0" />
+                      <input type="checkbox" name="module_snowfall_target_cards" value="1"{% if module_snowfall_target_cards %} checked="checked"{% endif %} />
+                      <span>{{ text_target_cards }}</span>
+                    </label>
+                    <label class="snowfall-chip">
+                      <input type="hidden" name="module_snowfall_target_header" value="0" />
+                      <input type="checkbox" name="module_snowfall_target_header" value="1"{% if module_snowfall_target_header %} checked="checked"{% endif %} />
+                      <span>{{ text_target_header }}</span>
+                    </label>
+                    <label class="snowfall-chip">
+                      <input type="hidden" name="module_snowfall_target_footer" value="0" />
+                      <input type="checkbox" name="module_snowfall_target_footer" value="1"{% if module_snowfall_target_footer %} checked="checked"{% endif %} />
+                      <span>{{ text_target_footer }}</span>
+                    </label>
+                  </div>
+                  <label class="snowfall-label" for="input-targets">{{ entry_targets_custom }}</label>
+                  <input type="text" name="module_snowfall_targets" value="{{ module_snowfall_targets }}" id="input-targets" class="form-control" />
+                  {% if error_targets %}
+                  <div class="text-danger">{{ error_targets }}</div>
+                  {% endif %}
+                  <div class="help-block">{{ help_targets }} {{ help_targets_custom }}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane" id="tab-cursor">
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_effect_status }}</label>
+                <div class="col-sm-9">
+                  <div class="snowfall-switch-label">
+                    <span class="vita-switch snowfall-switch">
+                      <input type="checkbox" name="module_snowfall_cursor_status" value="1"{% if module_snowfall_cursor_status %} checked="checked"{% endif %} class="snowfall-switch__input" />
+                      <span class="vita-slider"></span>
+                    </span>
+                    <span class="snowfall-switch-text" data-on="{{ text_on }}" data-off="{{ text_off }}">{% if module_snowfall_cursor_status %}{{ text_on }}{% else %}{{ text_off }}{% endif %}</span>
+                  </div>
+                  <div class="help-block">{{ help_effect_status }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_cursor_shape }}</label>
+                <div class="col-sm-9">
+                  <select name="module_snowfall_cursor_shape" class="form-control">
+                    <option value="flake"{% if module_snowfall_cursor_shape == 'flake' %} selected="selected"{% endif %}>{{ text_cursor_flake }}</option>
+                    <option value="dot"{% if module_snowfall_cursor_shape == 'dot' %} selected="selected"{% endif %}>{{ text_cursor_dot }}</option>
+                    <option value="star"{% if module_snowfall_cursor_shape == 'star' %} selected="selected"{% endif %}>{{ text_cursor_star }}</option>
+                  </select>
+                  {% if error_cursor_shape %}
+                  <div class="text-danger">{{ error_cursor_shape }}</div>
+                  {% endif %}
+                  <div class="help-block">{{ help_cursor_shape }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_cursor_color }}</label>
+                <div class="col-sm-9">
+                  <div class="snowfall-color">
+                    <div class="snowfall-color__swatch{% if not module_snowfall_cursor_color %} is-empty{% endif %}" data-color-swatch style="background-color: {{ module_snowfall_cursor_color }};">
+                      <input type="color" value="{{ module_snowfall_cursor_color|default(module_snowfall_color) }}" data-color-native />
+                    </div>
+                    <input type="text" name="module_snowfall_cursor_color" value="{{ module_snowfall_cursor_color }}" placeholder="{{ module_snowfall_color }}" data-color-hex class="form-control snowfall-color__hex" />
+                  </div>
+                  {% if error_cursor_color %}
+                  <div class="text-danger">{{ error_cursor_color }}</div>
+                  {% endif %}
+                  <div class="help-block">{{ help_cursor_color }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_cursor_size }}</label>
+                <div class="col-sm-9">
+                  <div class="input-group">
+                    <input type="number" name="module_snowfall_cursor_size" value="{{ module_snowfall_cursor_size }}" min="0" max="48" step="1" class="form-control" />
+                    <span class="input-group-addon">{{ text_px }}</span>
+                  </div>
+                  {% if error_cursor_size %}
+                  <div class="text-danger">{{ error_cursor_size }}</div>
+                  {% endif %}
+                  <div class="help-block">{{ help_cursor_size }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_cursor_gap }}</label>
+                <div class="col-sm-9">
+                  <div class="input-group">
+                    <input type="number" name="module_snowfall_cursor_gap" value="{{ module_snowfall_cursor_gap }}" min="10" max="200" step="5" class="form-control" />
+                    <span class="input-group-addon">{{ text_ms }}</span>
+                  </div>
+                  {% if error_cursor_gap %}
+                  <div class="text-danger">{{ error_cursor_gap }}</div>
+                  {% endif %}
+                  <div class="help-block">{{ help_cursor_gap }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_cursor_life }}</label>
+                <div class="col-sm-9">
+                  <div class="input-group">
+                    <input type="number" name="module_snowfall_cursor_life" value="{{ module_snowfall_cursor_life }}" min="0.5" max="5" step="0.1" class="form-control" />
+                    <span class="input-group-addon">{{ text_seconds }}</span>
+                  </div>
+                  {% if error_cursor_life %}
+                  <div class="text-danger">{{ error_cursor_life }}</div>
+                  {% endif %}
+                  <div class="help-block">{{ help_cursor_life }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_cursor_max }}</label>
+                <div class="col-sm-9">
+                  <input type="number" name="module_snowfall_cursor_max" value="{{ module_snowfall_cursor_max }}" min="10" max="200" step="10" class="form-control" />
+                  {% if error_cursor_max %}
+                  <div class="text-danger">{{ error_cursor_max }}</div>
+                  {% endif %}
+                  <div class="help-block">{{ help_cursor_max }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_cursor_piles }}</label>
+                <div class="col-sm-9">
+                  <div class="snowfall-switch-label">
+                    <span class="vita-switch snowfall-switch">
+                      <input type="checkbox" name="module_snowfall_cursor_piles" value="1"{% if module_snowfall_cursor_piles %} checked="checked"{% endif %} class="snowfall-switch__input" />
+                      <span class="vita-slider"></span>
+                    </span>
+                    <span class="snowfall-switch-text" data-on="{{ text_on }}" data-off="{{ text_off }}">{% if module_snowfall_cursor_piles %}{{ text_on }}{% else %}{{ text_off }}{% endif %}</span>
+                  </div>
+                  <div class="help-block">{{ help_cursor_piles }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_cursor_touch }}</label>
+                <div class="col-sm-9">
+                  <div class="snowfall-switch-label">
+                    <span class="vita-switch snowfall-switch">
+                      <input type="checkbox" name="module_snowfall_cursor_touch" value="1"{% if module_snowfall_cursor_touch %} checked="checked"{% endif %} class="snowfall-switch__input" />
+                      <span class="vita-slider"></span>
+                    </span>
+                    <span class="snowfall-switch-text" data-on="{{ text_on }}" data-off="{{ text_off }}">{% if module_snowfall_cursor_touch %}{{ text_on }}{% else %}{{ text_off }}{% endif %}</span>
+                  </div>
+                  <div class="help-block">{{ help_cursor_touch }}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane" id="tab-garland">
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_effect_status }}</label>
+                <div class="col-sm-9">
+                  <div class="snowfall-switch-label">
+                    <span class="vita-switch snowfall-switch">
+                      <input type="checkbox" name="module_snowfall_garland_status" value="1"{% if module_snowfall_garland_status %} checked="checked"{% endif %} class="snowfall-switch__input" />
+                      <span class="vita-slider"></span>
+                    </span>
+                    <span class="snowfall-switch-text" data-on="{{ text_on }}" data-off="{{ text_off }}">{% if module_snowfall_garland_status %}{{ text_on }}{% else %}{{ text_off }}{% endif %}</span>
+                  </div>
+                  <div class="help-block">{{ help_effect_status }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_garland_balls }}</label>
+                <div class="col-sm-9">
+                  <select name="module_snowfall_garland_balls" class="form-control">
+                    <option value="new"{% if module_snowfall_garland_balls != 'classic' %} selected="selected"{% endif %}>{{ text_balls_new }}</option>
+                    <option value="classic"{% if module_snowfall_garland_balls == 'classic' %} selected="selected"{% endif %}>{{ text_balls_classic }}</option>
+                  </select>
+                  {% if error_garland_balls %}
+                  <div class="text-danger">{{ error_garland_balls }}</div>
+                  {% endif %}
+                  <div class="help-block">{{ help_garland_balls }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_garland_sound }}</label>
+                <div class="col-sm-9">
+                  <div class="snowfall-switch-label">
+                    <span class="vita-switch snowfall-switch">
+                      <input type="checkbox" name="module_snowfall_garland_sound" value="1"{% if module_snowfall_garland_sound %} checked="checked"{% endif %} class="snowfall-switch__input" />
+                      <span class="vita-slider"></span>
+                    </span>
+                    <span class="snowfall-switch-text" data-on="{{ text_on }}" data-off="{{ text_off }}">{% if module_snowfall_garland_sound %}{{ text_on }}{% else %}{{ text_off }}{% endif %}</span>
+                  </div>
+                  <div class="help-block">{{ help_garland_sound }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_garland_volume }}</label>
+                <div class="col-sm-9">
+                  <div class="snowfall-volume">
+                    <input type="range" name="module_snowfall_garland_volume" min="0" max="100" step="5" value="{{ module_snowfall_garland_volume }}" id="input-garland-volume" class="snowfall-volume__range" />
+                    <output for="input-garland-volume" class="snowfall-volume__value">{{ module_snowfall_garland_volume }} {{ text_percent }}</output>
+                    <button type="button" class="btn btn-default snowfall-volume__preview" id="button-preview-volume" data-sound="{{ garland_sound }}"><i class="fa fa-volume-up"></i> {{ text_preview_sound }}</button>
+                  </div>
+                  {% if error_garland_volume %}
+                  <div class="text-danger">{{ error_garland_volume }}</div>
+                  {% endif %}
+                  <div class="help-block">{{ help_garland_volume }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_garland_keyboard }}</label>
+                <div class="col-sm-9">
+                  <div class="snowfall-switch-label">
+                    <span class="vita-switch snowfall-switch">
+                      <input type="checkbox" name="module_snowfall_garland_keyboard" value="1"{% if module_snowfall_garland_keyboard %} checked="checked"{% endif %} class="snowfall-switch__input" />
+                      <span class="vita-slider"></span>
+                    </span>
+                    <span class="snowfall-switch-text" data-on="{{ text_on }}" data-off="{{ text_off }}">{% if module_snowfall_garland_keyboard %}{{ text_on }}{% else %}{{ text_off }}{% endif %}</span>
+                  </div>
+                  <div class="help-block">{{ help_garland_keyboard }}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane" id="tab-tree">
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_effect_status }}</label>
+                <div class="col-sm-9">
+                  <div class="snowfall-switch-label">
+                    <span class="vita-switch snowfall-switch">
+                      <input type="checkbox" name="module_snowfall_tree_status" value="1"{% if module_snowfall_tree_status %} checked="checked"{% endif %} class="snowfall-switch__input" />
+                      <span class="vita-slider"></span>
+                    </span>
+                    <span class="snowfall-switch-text" data-on="{{ text_on }}" data-off="{{ text_off }}">{% if module_snowfall_tree_status %}{{ text_on }}{% else %}{{ text_off }}{% endif %}</span>
+                  </div>
+                  <div class="help-block">{{ help_effect_status }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_tree_position }}</label>
+                <div class="col-sm-9">
+                  <select name="module_snowfall_tree_position" class="form-control">
+                    <option value="right"{% if module_snowfall_tree_position != 'left' %} selected="selected"{% endif %}>{{ text_tree_right }}</option>
+                    <option value="left"{% if module_snowfall_tree_position == 'left' %} selected="selected"{% endif %}>{{ text_tree_left }}</option>
+                  </select>
+                  {% if error_tree_position %}
+                  <div class="text-danger">{{ error_tree_position }}</div>
+                  {% endif %}
+                  <div class="help-block">{{ help_tree_position }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_tree_scale }}</label>
+                <div class="col-sm-9">
+                  <select name="module_snowfall_tree_scale" class="form-control">
+                    {% for value, label in tree_scales %}
+                    <option value="{{ value }}"{% if module_snowfall_tree_scale == value %} selected="selected"{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                  </select>
+                  {% if error_tree_scale %}
+                  <div class="text-danger">{{ error_tree_scale }}</div>
+                  {% endif %}
+                  <div class="help-block">{{ help_tree_scale }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_tree_offset_bottom }}</label>
+                <div class="col-sm-9">
+                  <div class="input-group">
+                    <input type="number" name="module_snowfall_tree_offset_bottom" value="{{ module_snowfall_tree_offset_bottom }}" min="0" max="400" step="1" class="form-control" />
+                    <span class="input-group-addon">{{ text_px }}</span>
+                  </div>
+                  <div class="help-block">{{ help_tree_offset_bottom }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_tree_offset_edge }}</label>
+                <div class="col-sm-9">
+                  <div class="input-group">
+                    <input type="number" name="module_snowfall_tree_offset_edge" value="{{ module_snowfall_tree_offset_edge }}" min="0" max="400" step="1" class="form-control" />
+                    <span class="input-group-addon">{{ text_px }}</span>
+                  </div>
+                  {% if error_tree_offset %}
+                  <div class="text-danger">{{ error_tree_offset }}</div>
+                  {% endif %}
+                  <div class="help-block">{{ help_tree_offset_edge }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_tree_color }}</label>
+                <div class="col-sm-9">
+                  <div class="snowfall-color">
+                    <div class="snowfall-color__swatch" data-color-swatch style="background-color: {{ module_snowfall_tree_color }};">
+                      <input type="color" value="{{ module_snowfall_tree_color|default('#379157') }}" data-color-native />
+                    </div>
+                    <input type="text" name="module_snowfall_tree_color" value="{{ module_snowfall_tree_color }}" placeholder="#379157" data-color-hex class="form-control snowfall-color__hex" />
+                  </div>
+                  {% if error_tree_color %}
+                  <div class="text-danger">{{ error_tree_color }}</div>
+                  {% endif %}
+                  <div class="help-block">{{ help_tree_color }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_tree_crown }}</label>
+                <div class="col-sm-9">
+                  <div class="snowfall-color">
+                    <div class="snowfall-color__swatch" data-color-swatch style="background-color: {{ module_snowfall_tree_crown }};">
+                      <input type="color" value="{{ module_snowfall_tree_crown|default('#D8E540') }}" data-color-native />
+                    </div>
+                    <input type="text" name="module_snowfall_tree_crown" value="{{ module_snowfall_tree_crown }}" placeholder="#D8E540" data-color-hex class="form-control snowfall-color__hex" />
+                  </div>
+                  {% if error_tree_crown %}
+                  <div class="text-danger">{{ error_tree_crown }}</div>
+                  {% endif %}
+                  <div class="help-block">{{ help_tree_crown }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_tree_glow }}</label>
+                <div class="col-sm-9">
+                  <div class="snowfall-switch-label">
+                    <span class="vita-switch snowfall-switch">
+                      <input type="checkbox" name="module_snowfall_tree_glow" value="1"{% if module_snowfall_tree_glow %} checked="checked"{% endif %} class="snowfall-switch__input" />
+                      <span class="vita-slider"></span>
+                    </span>
+                    <span class="snowfall-switch-text" data-on="{{ text_on }}" data-off="{{ text_off }}">{% if module_snowfall_tree_glow %}{{ text_on }}{% else %}{{ text_off }}{% endif %}</span>
+                  </div>
+                  <div class="help-block">{{ help_tree_glow }}</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-sm-3 control-label">{{ entry_tree_speed }}</label>
+                <div class="col-sm-9">
+                  <div class="input-group">
+                    <input type="number" name="module_snowfall_tree_speed" value="{{ module_snowfall_tree_speed }}" min="4" max="20" step="0.5" class="form-control" />
+                    <span class="input-group-addon">{{ text_seconds }}</span>
+                  </div>
+                  {% if error_tree_speed %}
+                  <div class="text-danger">{{ error_tree_speed }}</div>
+                  {% endif %}
+                  <div class="help-block">{{ help_tree_speed }}</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="text/javascript">
+(function () {
+  var presets = {
+    calm: { count: 60, speed: 34, wind: 4, depth: 14 },
+    normal: { count: 140, speed: 70, wind: 7, depth: 26 },
+    heavy: { count: 300, speed: 120, wind: 26, depth: 40 }
+  };
+
+  document.querySelectorAll('.snowfall-presets button[data-preset]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var preset = presets[button.dataset.preset];
+
+      if (!preset) {
+        return;
+      }
+
+      Object.keys(preset).forEach(function (name) {
+        var field = document.querySelector('[data-preset-field="' + name + '"]');
+
+        if (field) {
+          field.value = preset[name];
+        }
+      });
+
+      document.querySelectorAll('.snowfall-presets button').forEach(function (item) {
+        item.classList.toggle('active', item === button);
+      });
+    });
+  });
+
+  var shape = document.getElementById('input-shape');
+
+  function toggleShape() {
+    document.querySelectorAll('.snowfall-block[data-shape]').forEach(function (block) {
+      block.style.display = block.dataset.shape === shape.value ? '' : 'none';
+    });
+  }
+
+  if (shape) {
+    shape.addEventListener('change', toggleShape);
+    toggleShape();
+  }
+
+  function refreshSwitchText(name) {
+    document.querySelectorAll('.snowfall-switch__input[name="' + name + '"]').forEach(function (input) {
+      var label = input.closest('.snowfall-switch-label');
+      var text = label ? label.querySelector('.snowfall-switch-text') : null;
+
+      if (!text) {
+        return;
+      }
+
+      text.textContent = input.checked ? text.dataset.on : text.dataset.off;
+      text.classList.toggle('is-off', !input.checked);
+    });
+  }
+
+  document.querySelectorAll('.snowfall-switch__input').forEach(function (input) {
+    input.addEventListener('change', function () {
+      document.querySelectorAll('.snowfall-switch__input[name="' + input.name + '"]').forEach(function (other) {
+        if (other !== input) {
+          other.checked = input.checked;
+        }
+      });
+
+      refreshSwitchText(input.name);
+    });
+  });
+
+  function pickerColor(value) {
+    var color = String(value || '').trim();
+
+    if (!color) {
+      return '';
+    }
+
+    if (color.charAt(0) !== '#') {
+      color = '#' + color;
+    }
+
+    if (!/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(color)) {
+      return null;
+    }
+
+    if (color.length === 4) {
+      color = '#' + color[1] + color[1] + color[2] + color[2] + color[3] + color[3];
+    }
+
+    return color.toUpperCase();
+  }
+
+  document.querySelectorAll('.snowfall-color').forEach(function (field) {
+    var swatch = field.querySelector('[data-color-swatch]');
+    var native = field.querySelector('[data-color-native]');
+    var hex = field.querySelector('[data-color-hex]');
+
+    function paint(value) {
+      var color = pickerColor(value);
+
+      swatch.style.backgroundColor = color || '';
+      swatch.classList.toggle('is-empty', !color);
+
+      if (color) {
+        native.value = color;
+      }
+    }
+
+    paint(hex.value);
+
+    hex.addEventListener('input', function () {
+      paint(hex.value);
+    });
+
+    hex.addEventListener('blur', function () {
+      var color = pickerColor(hex.value);
+
+      if (color !== null) {
+        hex.value = color;
+      }
+
+      paint(hex.value);
+    });
+
+    native.addEventListener('input', function () {
+      hex.value = native.value.toUpperCase();
+      paint(hex.value);
+    });
+  });
+
+  var volume = document.getElementById('input-garland-volume');
+  var volumeValue = document.querySelector('.snowfall-volume__value');
+
+  if (volume && volumeValue) {
+    volume.addEventListener('input', function () {
+      volumeValue.textContent = volume.value + ' %';
+    });
+  }
+
+  var preview = document.getElementById('button-preview-volume');
+
+  if (preview) {
+    var sound = null;
+
+    preview.addEventListener('click', function () {
+      if (!preview.dataset.sound) {
+        return;
+      }
+
+      if (!sound) {
+        sound = new Audio(preview.dataset.sound);
+      }
+
+      sound.volume = volume ? Math.max(0, Math.min(1, volume.value / 100)) : 0.6;
+      sound.currentTime = 0;
+      sound.play();
+    });
+  }
+})();
+</script>
+{{ footer }}

@@ -1,0 +1,76 @@
+.snowfall-tree {
+    --snowfall-tree-height: calc(clamp(130px, 22vh, 200px) * var(--snowfall-tree-scale, 1));
+    --snowfall-tree-bottom: 24px;
+    --snowfall-tree-left: 24px;
+    --snowfall-tree-right: 24px;
+    --snowfall-tree-green: #379157;
+    --snowfall-tree-gold: #d8e540;
+    --snowfall-tree-speed: 8s;
+    position: fixed;
+    bottom: var(--snowfall-tree-bottom);
+    width: calc(var(--snowfall-tree-height) * 0.936);
+    height: var(--snowfall-tree-height);
+    pointer-events: none;
+    z-index: 9980;
+    overflow: visible;
+}
+
+.snowfall-tree--right { right: var(--snowfall-tree-right); }
+.snowfall-tree--left { left: var(--snowfall-tree-left); }
+
+.snowfall-tree svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow:visible;
+}
+
+.snowfall-tree path {
+  fill: var(--snowfall-tree-green);
+  stroke: var(--snowfall-tree-green);
+  stroke-width: .2;
+  transform: scale(0);
+  transform-origin: 50% 50%;
+  animation: snowfall-tree-star var(--snowfall-tree-speed, 8s) ease-in-out infinite;
+  animation-delay: calc( var(--no) * .025s );
+  transform-box: fill-box;
+}
+
+.snowfall-tree svg > path:first-child {
+  fill: var(--snowfall-tree-gold) !important;
+  stroke: var(--snowfall-tree-gold) !important;
+}
+
+.snowfall-tree--glow svg {
+  filter: drop-shadow(0 0 5px rgba(0, 0, 0, .45));
+}
+
+@keyframes snowfall-tree-star {
+  0% {
+    transform: scale(0);
+    animation-timing-function: cubic-bezier(.74,1.72,.57,1.01)
+  }
+  10% {
+    transform: scale(1);
+  }
+  65% {
+    transform: translateY(0px) scale(1);
+  }
+  75% {
+    transform: translateY(50px) scale(0);
+  }
+  100% {
+    transform: translateY( 0px ) scale(0);
+  }
+}
+
+@media (max-width: 767px) {
+    .snowfall-tree:not(.snowfall-tree--mobile) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .snowfall-tree:not(.snowfall-tree--force) path {
+        animation: none;
+        transform: none;
+    }
+}
