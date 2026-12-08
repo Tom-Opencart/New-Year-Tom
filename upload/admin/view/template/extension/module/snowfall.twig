@@ -50,54 +50,6 @@
                 </div>
               </div>
               <div class="form-group">
-                <label class="col-sm-3 control-label">{{ entry_effects }}</label>
-                <div class="col-sm-9">
-                  <div class="snowfall-effects">
-                    <div class="snowfall-effects__item">
-                      <span class="snowfall-effects__name">{{ text_effect_snow }}</span>
-                      <label class="snowfall-switch-label">
-                        <span class="vita-switch snowfall-switch">
-                          <input type="checkbox" name="module_snowfall_snow_status" value="1"{% if module_snowfall_snow_status %} checked="checked"{% endif %} class="snowfall-switch__input" />
-                          <span class="vita-slider"></span>
-                        </span>
-                        <span class="snowfall-switch-text" data-on="{{ text_on }}" data-off="{{ text_off }}">{% if module_snowfall_snow_status %}{{ text_on }}{% else %}{{ text_off }}{% endif %}</span>
-                      </label>
-                    </div>
-                    <div class="snowfall-effects__item">
-                      <span class="snowfall-effects__name">{{ text_effect_cursor }}</span>
-                      <label class="snowfall-switch-label">
-                        <span class="vita-switch snowfall-switch">
-                          <input type="checkbox" name="module_snowfall_cursor_status" value="1"{% if module_snowfall_cursor_status %} checked="checked"{% endif %} class="snowfall-switch__input" />
-                          <span class="vita-slider"></span>
-                        </span>
-                        <span class="snowfall-switch-text" data-on="{{ text_on }}" data-off="{{ text_off }}">{% if module_snowfall_cursor_status %}{{ text_on }}{% else %}{{ text_off }}{% endif %}</span>
-                      </label>
-                    </div>
-                    <div class="snowfall-effects__item">
-                      <span class="snowfall-effects__name">{{ text_effect_garland }}</span>
-                      <label class="snowfall-switch-label">
-                        <span class="vita-switch snowfall-switch">
-                          <input type="checkbox" name="module_snowfall_garland_status" value="1"{% if module_snowfall_garland_status %} checked="checked"{% endif %} class="snowfall-switch__input" />
-                          <span class="vita-slider"></span>
-                        </span>
-                        <span class="snowfall-switch-text" data-on="{{ text_on }}" data-off="{{ text_off }}">{% if module_snowfall_garland_status %}{{ text_on }}{% else %}{{ text_off }}{% endif %}</span>
-                      </label>
-                    </div>
-                    <div class="snowfall-effects__item">
-                      <span class="snowfall-effects__name">{{ text_effect_tree }}</span>
-                      <label class="snowfall-switch-label">
-                        <span class="vita-switch snowfall-switch">
-                          <input type="checkbox" name="module_snowfall_tree_status" value="1"{% if module_snowfall_tree_status %} checked="checked"{% endif %} class="snowfall-switch__input" />
-                          <span class="vita-slider"></span>
-                        </span>
-                        <span class="snowfall-switch-text" data-on="{{ text_on }}" data-off="{{ text_off }}">{% if module_snowfall_tree_status %}{{ text_on }}{% else %}{{ text_off }}{% endif %}</span>
-                      </label>
-                    </div>
-                  </div>
-                  <div class="help-block">{{ help_effects }}</div>
-                </div>
-              </div>
-              <div class="form-group">
                 <label class="col-sm-3 control-label">{{ entry_page_mode }}</label>
                 <div class="col-sm-9">
                   <select name="module_snowfall_page_mode" class="form-control">
