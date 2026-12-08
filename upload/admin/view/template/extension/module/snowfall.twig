@@ -63,7 +63,7 @@
                   <div class="help-block">{{ help_page_mode }}</div>
                 </div>
               </div>
-              <div class="form-group">
+              <div class="form-group" data-page-exclude>
                 <label class="col-sm-3 control-label">{{ entry_page_exclude }}</label>
                 <div class="col-sm-9">
                   <textarea name="module_snowfall_page_exclude" rows="4" class="form-control">{{ module_snowfall_page_exclude }}</textarea>
@@ -704,6 +704,22 @@
       });
     });
   });
+
+  var pageMode = document.querySelector('[name="module_snowfall_page_mode"]');
+  var pageExclude = document.querySelectorAll('[data-page-exclude]');
+
+  function togglePageExclude() {
+    var except = pageMode && pageMode.value === 'except';
+
+    pageExclude.forEach(function (block) {
+      block.style.display = except ? '' : 'none';
+    });
+  }
+
+  if (pageMode) {
+    pageMode.addEventListener('change', togglePageExclude);
+    togglePageExclude();
+  }
 
   var shape = document.getElementById('input-shape');
 

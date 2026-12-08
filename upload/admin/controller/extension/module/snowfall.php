@@ -1,6 +1,6 @@
 <?php
 class ControllerExtensionModuleSnowfall extends Controller {
-	const VERSION = '1.8.3';
+	const VERSION = '1.8.4';
 
 	private $error = array();
 
@@ -100,7 +100,7 @@ class ControllerExtensionModuleSnowfall extends Controller {
 				}
 			}
 
-			foreach ($this->toggles as $key => $default) {
+			foreach (array_keys($this->toggles) as $key) {
 				$post[$key] = (isset($post[$key]) && (string)$post[$key] === '1') ? '1' : '0';
 			}
 
@@ -123,7 +123,7 @@ class ControllerExtensionModuleSnowfall extends Controller {
 
 		$data['error_warning'] = isset($this->error['warning']) ? $this->error['warning'] : '';
 
-					foreach (array('page_mode', 'page_exclude', 'store', 'flake_count', 'shape', 'flake_size', 'min_size', 'max_size', 'speed', 'wind', 'opacity', 'pile_depth', 'color', 'flake_color', 'targets', 'cursor_shape', 'cursor_color', 'cursor_size', 'cursor_gap', 'cursor_life', 'cursor_max', 'garland_balls', 'garland_volume', 'tree_position', 'tree_scale', 'tree_offset', 'tree_color', 'tree_crown', 'tree_speed') as $key) {
+		foreach (array('page_mode', 'page_exclude', 'store', 'flake_count', 'shape', 'flake_size', 'min_size', 'max_size', 'speed', 'wind', 'opacity', 'pile_depth', 'color', 'flake_color', 'targets', 'cursor_shape', 'cursor_color', 'cursor_size', 'cursor_gap', 'cursor_life', 'cursor_max', 'garland_balls', 'garland_volume', 'tree_position', 'tree_scale', 'tree_offset', 'tree_color', 'tree_crown', 'tree_speed') as $key) {
 			$data['error_' . $key] = isset($this->error[$key]) ? $this->error[$key] : '';
 		}
 
@@ -223,7 +223,7 @@ class ControllerExtensionModuleSnowfall extends Controller {
 	private function ensureEvents() {
 		$this->load->model('setting/event');
 
-		foreach (array('module_snowfall', 'module_snowfall_garland', 'module_snowfall_tree') as $code) {
+		foreach (array('module_snowfall', 'module_snowfall_garland') as $code) {
 			$this->model_setting_event->deleteEventByCode($code);
 		}
 
@@ -235,7 +235,7 @@ class ControllerExtensionModuleSnowfall extends Controller {
 		$this->load->model('setting/event');
 		$this->load->model('setting/setting');
 
-		foreach (array('module_snowfall', 'module_snowfall_garland', 'module_snowfall_tree') as $code) {
+		foreach (array('module_snowfall', 'module_snowfall_garland') as $code) {
 			$this->model_setting_event->deleteEventByCode($code);
 		}
 
@@ -266,7 +266,7 @@ class ControllerExtensionModuleSnowfall extends Controller {
 		return '#' . $hex;
 	}
 
-	private function toggle($key, $default) {
+	private function toggle($key) {
 		$value = isset($this->request->post[$key]) ? (string)$this->request->post[$key] : '0';
 
 		return in_array($value, array('0', '1'), true) ? $value : null;
@@ -279,8 +279,8 @@ class ControllerExtensionModuleSnowfall extends Controller {
 
 		$states = array();
 
-		foreach ($this->toggles as $key => $default) {
-			$states[$key] = $this->toggle($key, $default);
+		foreach (array_keys($this->toggles) as $key) {
+			$states[$key] = $this->toggle($key);
 
 			if ($states[$key] === null) {
 				$this->error['warning'] = $this->language->get('error_status');

@@ -1,13 +1,9 @@
 <?php
 class ControllerExtensionModuleSnowfall extends Controller {
-	const VERSION = '1.8.3';
+	const VERSION = '1.8.4';
 
 	public function output(&$route = null, &$data = array(), &$output = null) {
 		if ($route === null || !$this->active()) {
-			return;
-		}
-
-		if (strpos((string)$output, '</body>') === false) {
 			return;
 		}
 
@@ -17,7 +13,14 @@ class ControllerExtensionModuleSnowfall extends Controller {
 			return;
 		}
 
-		$output = str_replace('</body>', $html . '</body>', (string)$output);
+		$output = (string)$output;
+		$pos = strrpos($output, '</body>');
+
+		if ($pos === false) {
+			return;
+		}
+
+		$output = substr($output, 0, $pos) . $html . substr($output, $pos);
 	}
 
 	public function garland(&$route = null, &$data = array(), &$output = null) {
@@ -78,20 +81,23 @@ class ControllerExtensionModuleSnowfall extends Controller {
 	private function pageAllowed() {
 		$mode = (string)$this->config->get('module_snowfall_page_mode');
 
+		if ($mode === 'all') {
+			return true;
+		}
+
 		$route = isset($this->request->get['route']) ? (string)$this->request->get['route'] : 'common/home';
 
 		if ($mode === 'home') {
 			return $route === 'common/home';
 		}
 
-		$url = isset($this->request->server['REQUEST_URI']) ? (string)$this->request->server['REQUEST_URI'] : '';
-		$haystack = strtolower($route . ' ' . $url);
+		$route = strtolower(trim($route, " \t/"));
 		$lines = preg_split('/\r\n|\r|\n/', (string)$this->config->get('module_snowfall_page_exclude'));
 
 		foreach ($lines as $line) {
-			$line = strtolower(trim($line));
+			$line = strtolower(trim($line, " \t/"));
 
-			if ($line !== '' && strpos($haystack, $line) !== false) {
+			if ($line !== '' && ($route === $line || strpos($route, $line . '/') === 0)) {
 				return false;
 			}
 		}

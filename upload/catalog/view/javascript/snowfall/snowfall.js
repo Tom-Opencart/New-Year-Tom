@@ -54,9 +54,16 @@
             return;
         }
 
-        if (!o.mobile && global.innerWidth < 768) {
+        var narrow = global.innerWidth < 768;
+        var snow = Number(o.flakeCount) > 0 && (!narrow || !!o.mobile);
+        var cursor = !!o.cursor && (!narrow || !!o.cursorOptions.mobile);
+
+        if (!snow && !cursor) {
             return;
         }
+
+        o.flakeCount = snow ? Number(o.flakeCount) : 0;
+        o.cursor = cursor;
 
         var speed = Number(o.speed) > 0 ? Number(o.speed) : 70;
 

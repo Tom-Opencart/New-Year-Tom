@@ -19,7 +19,7 @@
             return;
         }
 
-        if (!o.mobile && global.matchMedia && !global.matchMedia('(min-width: 992px)').matches) {
+        if (!o.mobile && global.matchMedia && !global.matchMedia('(min-width: 768px)').matches) {
             return;
         }
 
