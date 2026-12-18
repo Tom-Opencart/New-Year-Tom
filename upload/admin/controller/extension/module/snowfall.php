@@ -1,6 +1,6 @@
 <?php
 class ControllerExtensionModuleSnowfall extends Controller {
-	const VERSION = '1.8.5';
+	const VERSION = '1.8.6';
 
 	private $error = array();
 

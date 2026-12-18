@@ -273,6 +273,29 @@
         f.ttl = co.life;
     };
 
+    Snowfall.prototype._pileHost = function () {
+        if (!this.pileHost || !this.pileHost.parentNode) {
+            var host = document.createElement('div');
+
+            host.className = 'snowfall-piles';
+            host.setAttribute('aria-hidden', 'true');
+            Object.assign(host.style, {
+                position: 'absolute',
+                top: '0',
+                left: '0',
+                width: '100%',
+                height: '0',
+                overflowX: 'clip',
+                overflowY: 'visible',
+                pointerEvents: 'none'
+            });
+            document.body.appendChild(host);
+            this.pileHost = host;
+        }
+
+        return this.pileHost;
+    };
+
     Snowfall.prototype._buildPiles = function () {
         var o = this.options;
         var els = o.targets ? document.querySelectorAll(o.targets) : [];
@@ -318,7 +341,7 @@
             ctx.shadowBlur = 4;
             ctx.globalAlpha = 0.95;
 
-            document.body.appendChild(canvas);
+            this._pileHost().appendChild(canvas);
 
             this.piles.push({
                 el: el,
@@ -719,6 +742,12 @@
         }
 
         this._removePiles();
+
+        if (this.pileHost) {
+            this.pileHost.remove();
+            this.pileHost = null;
+        }
+
         this.flakes.length = 0;
         this.cursorFlakes.length = 0;
     };
