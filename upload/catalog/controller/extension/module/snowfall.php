@@ -1,47 +1,47 @@
 <?php
 class ControllerExtensionModuleSnowfall extends Controller {
-	const VERSION = '1.8.6';
+	const VERSION = '1.8.7';
+
+	private static $done = false;
 
 	public function output(&$route = null, &$data = array(), &$output = null) {
-		if ($route === null || !$this->active()) {
+		if ($route === null || self::$done || !$this->active()) {
 			return;
 		}
 
-		$html = $this->snow() . $this->tree();
+		self::$done = true;
+
+		$base = $this->base();
+		$html = $this->snow($base) . $this->tree() . $this->garland($base);
 
 		if ($html === '') {
 			return;
 		}
 
-		$output = (string)$output;
-		$pos = strrpos($output, '</body>');
-
-		if ($pos === false) {
-			return;
-		}
-
-		$output = substr($output, 0, $pos) . $html . substr($output, $pos);
+		$output = (string)$output . $html;
 	}
 
-	public function garland(&$route = null, &$data = array(), &$output = null) {
-		if ($route === null || !$this->active()) {
-			return;
-		}
+	private function base() {
+		$server = !empty($this->request->server['HTTPS']) ? $this->config->get('config_ssl') : $this->config->get('config_url');
+		$path = trim((string)parse_url((string)$server, PHP_URL_PATH), '/');
 
+		return $path === '' ? '/' : '/' . $path . '/';
+	}
+
+	private function garland($base) {
 		if (!$this->config->get('module_snowfall_garland_status')) {
-			return;
+			return '';
 		}
 
-		$base = 'catalog/view/javascript/snowfall/garland/';
 		$stylesheet = DIR_APPLICATION . 'view/javascript/snowfall/garland/style.css';
 		$script = DIR_APPLICATION . 'view/javascript/snowfall/garland/script.js';
 
 		if (!is_file($stylesheet) || !is_file($script)) {
-			return;
+			return '';
 		}
 
 		$options = array(
-			'base' => $base,
+			'base' => $base . 'catalog/view/javascript/snowfall/garland/',
 			'volume' => max(0, min(100, (int)$this->config->get('module_snowfall_garland_volume'))) / 100,
 			'balls' => $this->config->get('module_snowfall_garland_balls') === 'classic' ? 'classic' : 'new',
 			'sound' => (bool)$this->config->get('module_snowfall_garland_sound'),
@@ -53,11 +53,15 @@ class ControllerExtensionModuleSnowfall extends Controller {
 		$config = json_encode($options, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
 
 		if ($config === false) {
-			return;
+			return '';
 		}
 
-		$output .= '<style type="text/css">' . file_get_contents($stylesheet) . '</style>';
-		$output .= '<script type="text/javascript">' . file_get_contents($script) . "\nnew NewYear(" . $config . ');</script>';
+		$css = str_replace('url(catalog/', 'url(' . $base . 'catalog/', (string)file_get_contents($stylesheet));
+
+		return '<style type="text/css">' . $css . '</style>'
+			. '<script type="text/javascript">' . file_get_contents($script)
+			. "\nfunction snowfallGarland(){new NewYear(" . $config . ");}"
+			. 'if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",snowfallGarland);}else{snowfallGarland();}</script>';
 	}
 
 	private function active() {
@@ -105,7 +109,7 @@ class ControllerExtensionModuleSnowfall extends Controller {
 		return true;
 	}
 
-	private function snow() {
+	private function snow($base) {
 		$snow = (bool)$this->config->get('module_snowfall_snow_status');
 		$cursor = (bool)$this->config->get('module_snowfall_cursor_status');
 
@@ -159,7 +163,7 @@ class ControllerExtensionModuleSnowfall extends Controller {
 			$defaultSizes = array(10, 12, 14, 16, 18, 20);
 
 			for ($i = 1; $i <= 6; $i++) {
-				$options['images'][] = 'catalog/view/javascript/snowfall/snowflakes/snow-' . $i . '.svg';
+				$options['images'][] = $base . 'catalog/view/javascript/snowfall/snowflakes/snow-' . $i . '.svg';
 
 				$size = (float)$this->config->get('module_snowfall_size_' . $i);
 
@@ -192,7 +196,7 @@ class ControllerExtensionModuleSnowfall extends Controller {
 			$cursorImages = array();
 
 			for ($i = 1; $i <= 6; $i++) {
-				$cursorImages[] = 'catalog/view/javascript/snowfall/snowflakes/snow-' . $i . '.svg';
+				$cursorImages[] = $base . 'catalog/view/javascript/snowfall/snowflakes/snow-' . $i . '.svg';
 			}
 
 			$options['cursorOptions'] = array(
@@ -215,7 +219,7 @@ class ControllerExtensionModuleSnowfall extends Controller {
 			return '';
 		}
 
-		$script = 'catalog/view/javascript/snowfall/snowfall.js?v=' . self::VERSION;
+		$script = $base . 'catalog/view/javascript/snowfall/snowfall.js?v=' . self::VERSION;
 
 		return '<script src="' . $script . '" type="text/javascript"></script>'
 			. '<script type="text/javascript">window.addEventListener("load", function () { new Snowfall(' . $config . '); });</script>';

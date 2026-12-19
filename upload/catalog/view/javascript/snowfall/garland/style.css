@@ -1,3 +1,5 @@
+.b-page_newyear{position:relative;z-index:9990;pointer-events:none}
+.b-page_newyear .b-ball{pointer-events:auto}
 .b-page__content{position:relative;height:115px;overflow:hidden}
 .b-head-decor{display:none;--snowfall-ball-sprite:url(catalog/view/javascript/snowfall/garland/balls/sprite.png?v=2)}
 .b-head-decor.b-head-decor_classic{--snowfall-ball-sprite:url(catalog/view/javascript/snowfall/garland/balls/sprite-classic.png?v=2)}

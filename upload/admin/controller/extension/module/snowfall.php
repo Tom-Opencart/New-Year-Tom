@@ -1,6 +1,6 @@
 <?php
 class ControllerExtensionModuleSnowfall extends Controller {
-	const VERSION = '1.8.6';
+	const VERSION = '1.8.7';
 
 	private $error = array();
 
@@ -227,8 +227,7 @@ class ControllerExtensionModuleSnowfall extends Controller {
 			$this->model_setting_event->deleteEventByCode($code);
 		}
 
-		$this->model_setting_event->addEvent('module_snowfall', 'catalog/view/common/footer/after', 'extension/module/snowfall/output');
-		$this->model_setting_event->addEvent('module_snowfall_garland', 'catalog/view/common/header/after', 'extension/module/snowfall/garland');
+		$this->model_setting_event->addEvent('module_snowfall', 'catalog/view/common/header/after', 'extension/module/snowfall/output');
 	}
 
 	public function uninstall() {
